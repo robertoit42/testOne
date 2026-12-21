@@ -1,0 +1,21 @@
+{
+  "name": "testone",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:qa:chromium": "set TEST_ENV=qa&& npx playwright test --project=chromium",
+    "test:qa": "set TEST_ENV=qa&& npx playwright test",
+    "test:qa:firefox": "set TEST_ENV=qa&& npx playwright test --project=firefox",
+    "test:qa:webkit": "set TEST_ENV=qa&& npx playwright test --project=webkit"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
