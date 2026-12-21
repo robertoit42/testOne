@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
  import dotenv from 'dotenv';
  import path from 'path';
- dotenv.config({ path: path.resolve(__dirname, process.env.TEST_ENV ? `.ENV.${process.env.TEST_ENV}` : '.env') });
+ dotenv.config({ path: path.resolve(__dirname, process.env.TEST_ENV ? `.env.${process.env.TEST_ENV}` : '.env') });
 
 /**
  * See https://playwright.dev/docs/test-configuration.

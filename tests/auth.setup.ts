@@ -6,7 +6,7 @@ const authFile = path.join(__dirname, '../playwright/.auth/user.json');
 setup('authenticate', async ({ page }) => {
   // Perform authentication steps. Replace these actions with your own.
   await page.goto('/');
-  await page.getByText('Sign in').click()
+  await page.getByRole('link', {name: 'Sign in'}).click()
   await page.getByRole('textbox', {name:'email'}).fill(process.env.LOGIN_USER!)
   await page.getByRole('textbox' , {name:'password'}).fill(process.env.LOGIN_PASSWORD!)
   await page.getByRole('button', { name: 'Sign in' }).click()
