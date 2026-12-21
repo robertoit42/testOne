@@ -7,12 +7,12 @@ test.beforeEach(async ({ articlepage }) => {
   await expect(articlepage.article).toBeVisible();
 });
 
-test('validar artículo de Roberto1', async ({ articlepage }) =>{
-await expect(articlepage.author(articleTestData.robertoArticle.author)).toBeVisible();
-await expect(articlepage.title(articleTestData.robertoArticle.title)).toBeVisible();
+test('validar artículo de Roberto1', async ({ articlepage }) => {
+  await expect(articlepage.author(articleTestData.robertoArticle.title, articleTestData.robertoArticle.author)).toBeVisible();
+  await expect(articlepage.title(articleTestData.robertoArticle.title)).toBeVisible();
 });
 
 test('validar artículo de Artem Bondar', async ({ articlepage }) => {
-await expect(articlepage.author(articleTestData.bondarArticle.author)).toBeVisible();
-await expect(articlepage.title(articleTestData.bondarArticle.title)).toBeVisible();
+  await expect(articlepage.author(articleTestData.bondarArticle.title, articleTestData.bondarArticle.author)).toBeVisible();
+  await expect(articlepage.title(articleTestData.bondarArticle.title)).toBeVisible();
 });

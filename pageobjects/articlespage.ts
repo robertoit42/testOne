@@ -1,28 +1,31 @@
-import {Locator, Page}  from '@playwright/test'
+import { Locator, Page } from '@playwright/test'
 
 export class articlesPage {
-    readonly page:Page
-    readonly article:Locator
-    
-    constructor(page:Page){
-        this.page = page
-        this.article = page.getByRole('link', {name:'Home'})   
-    }
+  readonly page: Page
+  readonly article: Locator
 
-    async open() {
-    await this.page.goto('/');
-    }
+  constructor(page: Page) {
+    this.page = page
+    this.article = page.getByRole('link', { name: 'Home' })
+  }
 
-    async selecArticle() {
+  async open() {
+    await this.page.goto('/')
+  }
+
+  async selecArticle() {
     await this.article.first().click()
-}
+  }
 
-author(authorName: string): Locator {
-  return this.page.getByText(authorName);
-}
+  articleCard(title: string): Locator {
+    return this.page.locator('app-article-preview').filter({ hasText: title })
+  }
 
-title(titleText: string): Locator {
-  return this.page.getByText(titleText);
-}
+  author(title: string, authorName: string): Locator {
+    return this.articleCard(title).getByRole('link', { name: authorName })
+  }
 
+  title(titleText: string): Locator {
+    return this.page.getByRole('heading', { name: titleText })
+  }
 }
