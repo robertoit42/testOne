@@ -3,8 +3,8 @@ import { articleTestData } from '../testdata/testdata';
 
 test.beforeEach(async ({ articlepage }) => {
   await articlepage.open();
-  await articlepage.selecArticle();
-  await expect(articlepage.article).toBeVisible();
+  await articlepage.selectArticle();
+  await expect(articlepage.homeLink).toBeVisible();
 });
 
 test('validar artículo de Roberto1', async ({ articlepage }) => {
@@ -15,4 +15,10 @@ test('validar artículo de Roberto1', async ({ articlepage }) => {
 test('validar artículo de Artem Bondar', async ({ articlepage }) => {
   await expect(articlepage.author(articleTestData.bondarArticle.title, articleTestData.bondarArticle.author)).toBeVisible();
   await expect(articlepage.title(articleTestData.bondarArticle.title)).toBeVisible();
-});
+});   
+
+test('validar etiquetas de artem Bondar', async({articlepage}) => {
+  for (const tag of articleTestData.bondarArticle.tags) {
+    await expect(articlepage.tag(articleTestData.bondarArticle.title,tag)).toBeVisible()
+  }
+})

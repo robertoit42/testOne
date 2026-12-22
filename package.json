@@ -7,8 +7,14 @@
     "test:qa:chromium": "set TEST_ENV=qa&& npx playwright test --project=chromium",
     "test:qa": "set TEST_ENV=qa&& npx playwright test",
     "test:qa:firefox": "set TEST_ENV=qa&& npx playwright test --project=firefox",
-    "test:qa:webkit": "set TEST_ENV=qa&& npx playwright test --project=webkit"
+    "test:qa:webkit": "set TEST_ENV=qa&& npx playwright test --project=webkit",
+
+  "test:stg": "set TEST_ENV=stg&& npx playwright test",
+  "test:stg:chromium": "set TEST_ENV=stg&& npx playwright test --project=chromium",
+  "test:stg:firefox": "set TEST_ENV=stg&& npx playwright test --project=firefox",
+  "test:stg:webkit": "set TEST_ENV=stg&& npx playwright test --project=webkit"
   },
+
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {

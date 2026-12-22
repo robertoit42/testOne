@@ -2,19 +2,19 @@ import { Locator, Page } from '@playwright/test'
 
 export class articlesPage {
   readonly page: Page
-  readonly article: Locator
+  readonly homeLink: Locator
 
   constructor(page: Page) {
     this.page = page
-    this.article = page.getByRole('link', { name: 'Home' })
+    this.homeLink = page.getByRole('link', { name: 'Home', exact: true})
   }
 
   async open() {
     await this.page.goto('/')
   }
 
-  async selecArticle() {
-    await this.article.first().click()
+  async selectArticle() {
+    await this.homeLink.click()
   }
 
   articleCard(title: string): Locator {
@@ -28,4 +28,9 @@ export class articlesPage {
   title(titleText: string): Locator {
     return this.page.getByRole('heading', { name: titleText })
   }
+
+  tag (title: string, tagName: string): Locator {
+    return this.articleCard(title).getByText(tagName, {exact: true})
+  }
+
 }
