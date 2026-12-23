@@ -13,7 +13,7 @@ export class articlesPage {
     await this.page.goto('/')
   }
 
-  async selectArticle() {
+  async selectArticle() { 
     await this.homeLink.click()
   }
 
@@ -32,5 +32,11 @@ export class articlesPage {
   tag (title: string, tagName: string): Locator {
     return this.articleCard(title).getByText(tagName, {exact: true})
   }
+
+  description(title: string, descriptionText: string): Locator {
+  return this.articleCard(title).getByText(descriptionText)
+
+}
+
 
 }
