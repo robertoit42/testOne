@@ -1,14 +1,14 @@
 import { test as base } from '@playwright/test'
-import { articlesPage } from './pageobjects/articlespage'
+import { ArticlesPage } from './pageobjects/articlespage'
 
 
 type MyFixture = {
-  articlepage: articlesPage;
+  articlePage: ArticlesPage;
 };
 
 export const test = base.extend<MyFixture>({
-  articlepage: async ({ page }, use) => {
-    await use(new articlesPage(page));
+  articlePage: async ({ page }, use) => {
+    await use(new ArticlesPage(page));
 
     },
 })

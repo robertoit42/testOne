@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test'
 
-export class articlesPage {
+export class ArticlesPage {
   readonly page: Page
   readonly homeLink: Locator
 
@@ -19,7 +19,7 @@ export class articlesPage {
 
   articleCard(title: string): Locator {
     return this.page.locator('app-article-preview').filter({ hasText: title })
-  }
+  } 
 
   author(title: string, authorName: string): Locator {
     return this.articleCard(title).getByRole('link', { name: authorName })

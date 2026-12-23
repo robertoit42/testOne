@@ -3,7 +3,7 @@ export const articleTestData = {
     author: 'Roberto1',
     title: 'Test Title',
     description: 'test description',
-  },
+  }, 
   bondarArticle: {
     author: 'Artem Bondar',
     title: 'Discover Bondar Academy: Your Gateway to Efficient Learning',
