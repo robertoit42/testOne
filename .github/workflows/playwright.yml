@@ -23,7 +23,8 @@ jobs:
           URL: ${{ secrets.URL }}
           LOGIN_USER: ${{ secrets.LOGIN_USER }}
           LOGIN_PASSWORD: ${{ secrets.LOGIN_PASSWORD }}
-
+          LOGIN_USER_2: ${{ secrets.LOGIN_USER_2 }}
+          LOGIN_PASSWORD_2: ${{ secrets.LOGIN_PASSWORD_2 }}
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
